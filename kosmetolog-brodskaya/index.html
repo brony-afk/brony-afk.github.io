@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Косметолог Бродская — превью A/B/C/D</title>
+<title>Косметолог Бродская — превью 0/A/B/C/D</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F2F3F7">
 <link rel="icon" href="assets/web/logo-mark.png" type="image/png">
@@ -87,25 +87,31 @@ iframe {
 <div class="bar">
   <div class="bar__brand">
     <img src="assets/web/logo.png" alt="">
-    Превью для ОС · A / B / C / D
+    Превью для ОС · 0 / A / B / C / D
   </div>
   <div class="switch" role="tablist" aria-label="Версия лендинга">
-    <a href="?v=a" id="tab-a" class="is-active">A · бережно</a>
+    <a href="?v=0" id="tab-0" class="is-active">0 · протокол</a>
+    <a href="?v=a" id="tab-a">A · бережно</a>
     <a href="?v=b" id="tab-b">B · протокол</a>
     <a href="?v=c" id="tab-c">C · эксперт</a>
     <a href="?v=d" id="tab-d">D · без страха</a>
   </div>
-  <div class="bar__note">По умолчанию — A</div>
+  <div class="bar__note">По умолчанию — 0</div>
 </div>
 <div class="frame-wrap" id="frame-wrap" hidden>
   <iframe id="frame" title="Превью лендинга"></iframe>
 </div>
 <div class="hub" id="hub">
-  <h1>Четыре версии лендинга</h1>
-  <p>A/B — прежние. C/D v2 — смелее: Ritual Lab / Dawn+Velvet (Higgsfield + brandbook-v2).</p>
+  <h1>Пять версий лендинга</h1>
+  <p>По умолчанию — 0: протокол под кожу, не процедура из прайса. A/B — прежние. C/D v2 — Ritual Lab / Dawn+Velvet.</p>
   <div class="cards">
-    <a class="card card--default" href="?v=a">
-      <div class="card__kicker">Версия A · по умолчанию</div>
+    <a class="card card--default" href="?v=0">
+      <div class="card__kicker">Версия 0 · по умолчанию</div>
+      <h2>Протокол под вашу кожу</h2>
+      <p>Разбор и индивидуальный протокол вместо процедуры из прайса.</p>
+    </a>
+    <a class="card" href="?v=a">
+      <div class="card__kicker">Версия A</div>
       <h2>Бережно + анамнез</h2>
       <p>AJTBD до перестройки под сегмент E. Серый минимализм.</p>
     </a>
@@ -125,17 +131,18 @@ iframe {
       <p>рассвет · бархат · без страха.</p>
     </a>
   </div>
-  <p class="hint">Прямые ссылки: <a href="v-a/">/v-a/</a> · <a href="v-b/">/v-b/</a> · <a href="v-c/">/v-c/</a> · <a href="v-d/">/v-d/</a></p>
+  <p class="hint">Прямые ссылки: <a href="v-0/">/v-0/</a> · <a href="v-a/">/v-a/</a> · <a href="v-b/">/v-b/</a> · <a href="v-c/">/v-c/</a> · <a href="v-d/">/v-d/</a></p>
 </div>
 <script>
 (function () {
   var params = new URLSearchParams(location.search);
-  var v = (params.get('v') || 'a').toLowerCase();
-  if (['a','b','c','d'].indexOf(v) < 0) v = 'a';
+  var v = (params.get('v') || '0').toLowerCase();
+  if (['0','a','b','c','d'].indexOf(v) < 0) v = '0';
   var hub = document.getElementById('hub');
   var wrap = document.getElementById('frame-wrap');
   var frame = document.getElementById('frame');
   var titles = {
+    '0': 'Версия 0 · протокол',
     a: 'Версия A · бережно',
     b: 'Версия B · протокол',
     c: 'Версия C · эксперт',
@@ -145,7 +152,7 @@ iframe {
   hub.hidden = true;
   wrap.hidden = false;
   frame.src = 'v-' + v + '/index.html';
-  ['a','b','c','d'].forEach(function (key) {
+  ['0','a','b','c','d'].forEach(function (key) {
     var tab = document.getElementById('tab-' + key);
     if (tab) tab.classList.toggle('is-active', v === key);
   });
