@@ -136,7 +136,13 @@
     .marquee { background: var(--accent); color: var(--accent-ink); overflow: hidden; padding: 17px 0; transform: rotate(-1.2deg); margin: -22px -20px 0; position: relative; z-index: 3; box-shadow: 0 20px 40px -26px rgba(0,0,0,.5); }
     .marquee__track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
     .marquee__group { display: flex; align-items: center; gap: 28px; padding-right: 28px; }
-    .marquee__item { font-family: var(--display); font-size: 22px; white-space: nowrap; font-weight: var(--h-weight); }
+    .marquee__item { font-family: var(--display); font-size: 22px; white-space: nowrap; font-weight: var(--h-weight); color: inherit; text-decoration: none; }
+    .marquee__item:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+    .marquee__item:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 6px; border-radius: 4px; }
+    .marquee:hover .marquee__track, .marquee:focus-within .marquee__track { animation-play-state: paused; }
+    .proc, .extra { scroll-margin-top: 110px; }
+    .proc:target, .extra:target { animation: procFlash 1.8s ease-out 0.5s; }
+    @keyframes procFlash { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 30% { box-shadow: 0 0 0 4px var(--accent); } }
     .marquee__dot { font-size: 16px; opacity: .8; }
     @keyframes marquee { to { transform: translateX(-50%); } }
 
@@ -406,11 +412,11 @@
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
+    <nav class="marquee" aria-label="Процедуры">
       <div class="marquee__track">
-        <div class="marquee__group"><span class="marquee__item">Чистка лица с терапевтическим эффектом</span><span class="marquee__dot">✦</span><span class="marquee__item">Поверхностный пилинг</span><span class="marquee__dot">✦</span><span class="marquee__item">Карбокситерапия</span><span class="marquee__dot">✦</span><span class="marquee__item">Срединный пилинг</span><span class="marquee__dot">✦</span><span class="marquee__item">Коралловый биологический пилинг</span><span class="marquee__dot">✦</span><span class="marquee__item">Фракционная мезотерапия</span><span class="marquee__dot">✦</span><span class="marquee__item">Фракционная карбокситерапия</span><span class="marquee__dot">✦</span><span class="marquee__item">Коллагенотерапия</span><span class="marquee__dot">✦</span></div><div class="marquee__group"><span class="marquee__item">Чистка лица с терапевтическим эффектом</span><span class="marquee__dot">✦</span><span class="marquee__item">Поверхностный пилинг</span><span class="marquee__dot">✦</span><span class="marquee__item">Карбокситерапия</span><span class="marquee__dot">✦</span><span class="marquee__item">Срединный пилинг</span><span class="marquee__dot">✦</span><span class="marquee__item">Коралловый биологический пилинг</span><span class="marquee__dot">✦</span><span class="marquee__item">Фракционная мезотерапия</span><span class="marquee__dot">✦</span><span class="marquee__item">Фракционная карбокситерапия</span><span class="marquee__dot">✦</span><span class="marquee__item">Коллагенотерапия</span><span class="marquee__dot">✦</span></div>
+        <div class="marquee__group"><a class="marquee__item" href="#cleaning">Чистка лица с терапевтическим эффектом</a><span class="marquee__dot" aria-hidden="true">✦</span><a class="marquee__item" href="#peeling-light">Поверхностный пилинг</a><span class="marquee__dot" aria-hidden="true">✦</span><a class="marquee__item" href="#carboxy">Карбокситерапия</a><span class="marquee__dot" aria-hidden="true">✦</span><a class="marquee__item" href="#peeling-medium">Срединный пилинг</a><span class="marquee__dot" aria-hidden="true">✦</span><a class="marquee__item" href="#peeling-coral">Коралловый биологический пилинг</a><span class="marquee__dot" aria-hidden="true">✦</span><a class="marquee__item" href="#meso-fractional">Фракционная мезотерапия</a><span class="marquee__dot" aria-hidden="true">✦</span><a class="marquee__item" href="#carboxy-fractional">Фракционная карбокситерапия</a><span class="marquee__dot" aria-hidden="true">✦</span><a class="marquee__item" href="#collagen">Коллагенотерапия</a><span class="marquee__dot" aria-hidden="true">✦</span></div><div class="marquee__group" aria-hidden="true"><a class="marquee__item" href="#cleaning" aria-hidden="true" tabindex="-1">Чистка лица с терапевтическим эффектом</a><span class="marquee__dot" aria-hidden="true">✦</span><a class="marquee__item" href="#peeling-light" aria-hidden="true" tabindex="-1">Поверхностный пилинг</a><span class="marquee__dot" aria-hidden="true">✦</span><a class="marquee__item" href="#carboxy" aria-hidden="true" tabindex="-1">Карбокситерапия</a><span class="marquee__dot" aria-hidden="true">✦</span><a class="marquee__item" href="#peeling-medium" aria-hidden="true" tabindex="-1">Срединный пилинг</a><span class="marquee__dot" aria-hidden="true">✦</span><a class="marquee__item" href="#peeling-coral" aria-hidden="true" tabindex="-1">Коралловый биологический пилинг</a><span class="marquee__dot" aria-hidden="true">✦</span><a class="marquee__item" href="#meso-fractional" aria-hidden="true" tabindex="-1">Фракционная мезотерапия</a><span class="marquee__dot" aria-hidden="true">✦</span><a class="marquee__item" href="#carboxy-fractional" aria-hidden="true" tabindex="-1">Фракционная карбокситерапия</a><span class="marquee__dot" aria-hidden="true">✦</span><a class="marquee__item" href="#collagen" aria-hidden="true" tabindex="-1">Коллагенотерапия</a><span class="marquee__dot" aria-hidden="true">✦</span></div>
       </div>
-    </div>
+    </nav>
 
     <!-- КОГДА СТОИТ ПРИЙТИ -->
     <section class="band" style="padding-top:128px;">
@@ -506,7 +512,7 @@
 
         <div class="sub-head reveal"><h3>Базовые процедуры</h3></div>
         <div class="procs">
-          <article class="proc proc--t1 reveal" style="--d:0.0s">
+          <article class="proc proc--t1 reveal" id="cleaning" style="--d:0.0s">
             <div class="proc__num">01</div>
             <div>
               <span class="proc__tag">Чаще всего</span>
@@ -516,7 +522,7 @@
             </div>
             <div class="proc__bottom"><div class="price"><b>5 000 ₽</b><small>за процедуру</small></div><button type="button" class="btn btn--outline btn--sm" data-pick-topic="чистку лица с терапевтическим эффектом" data-pick-chip="Чистка лица">Записаться <svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button></div>
           </article>
-          <article class="proc proc--t2 reveal" style="--d:0.08s">
+          <article class="proc proc--t2 reveal" id="peeling-light" style="--d:0.08s">
             <div class="proc__num">02</div>
             <div>
               <span class="proc__tag">Лёгкий старт</span>
@@ -526,7 +532,7 @@
             </div>
             <div class="proc__bottom"><div class="price"><b>3 000 ₽</b><small>за процедуру</small></div><button type="button" class="btn btn--outline btn--sm" data-pick-topic="поверхностный пилинг" data-pick-chip="Поверхностный пилинг">Записаться <svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button></div>
           </article>
-          <article class="proc proc--t3 reveal" style="--d:0.0s">
+          <article class="proc proc--t3 reveal" id="carboxy" style="--d:0.0s">
             <div class="proc__num">03</div>
             <div>
               <span class="proc__tag">Глубокое восстановление</span>
@@ -536,7 +542,7 @@
             </div>
             <div class="proc__bottom"><div class="price"><b>3 500 ₽</b><small>за процедуру</small></div><button type="button" class="btn btn--outline btn--sm" data-pick-topic="карбокситерапию" data-pick-chip="Карбокситерапия">Записаться <svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button></div>
           </article>
-          <article class="proc proc--t4 reveal" style="--d:0.08s">
+          <article class="proc proc--t4 reveal" id="peeling-medium" style="--d:0.08s">
             <div class="proc__num">04</div>
             <div>
               <span class="proc__tag">Глубокое обновление</span>
@@ -551,7 +557,7 @@
         <div class="extras">
           <div class="sub-head reveal" style="margin-top:0;display:block;"><h3 style="margin-bottom:10px;">Дополнительные процедуры</h3></div>
           <p class="extras__lead reveal">Эффективные и востребованные процедуры, для которых кожу нужно подготовить. Лучше начать с базовых: после знакомства с ними кожа будет готова к следующим, а вы сами поймёте, зачем они нужны.</p>
-          <article class="extra reveal">
+          <article class="extra reveal" id="peeling-coral">
             <div>
               <h4>Коралловый биологический пилинг</h4>
               <p>Активно воздействует на кожу, улучшая рельеф и тон. Даёт ярко выраженный эффект.</p>
@@ -559,7 +565,7 @@
             </div>
             <div class="extra__side"><div class="price"><b>5 000 ₽</b><small>за процедуру</small></div><button type="button" class="btn btn--outline btn--sm" data-pick-topic="коралловый биологический пилинг" data-pick-chip="Коралловый пилинг">Записаться <svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button></div>
           </article>
-          <article class="extra reveal">
+          <article class="extra reveal" id="meso-fractional">
             <div>
               <h4>Фракционная мезотерапия</h4>
               <p>Альтернатива инъекционным методикам: работа с качеством кожи без инъекций.</p>
@@ -567,7 +573,7 @@
             </div>
             <div class="extra__side"><div class="price"><b>3 500 ₽</b><small>за процедуру</small></div><button type="button" class="btn btn--outline btn--sm" data-pick-topic="фракционную мезотерапию" data-pick-chip="Фракционная мезотерапия">Записаться <svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button></div>
           </article>
-          <article class="extra reveal">
+          <article class="extra reveal" id="carboxy-fractional">
             <div>
               <h4>Фракционная карбокситерапия</h4>
               <p>Альтернатива инъекционным методикам: работа с качеством кожи без инъекций. Даёт выраженный эффект при работе с возрастными проявлениями.</p>
@@ -575,7 +581,7 @@
             </div>
             <div class="extra__side"><div class="price"><b>5 000 ₽</b><small>за процедуру</small></div><button type="button" class="btn btn--outline btn--sm" data-pick-topic="фракционную карбокситерапию" data-pick-chip="Фракционная карбокситерапия">Записаться <svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button></div>
           </article>
-          <article class="extra reveal">
+          <article class="extra reveal" id="collagen">
             <div>
               <h4>Коллагенотерапия</h4>
               <p>Восстановление кожи: подходит чувствительной коже и для скорейшей реабилитации после агрессивных процедур, в том числе аппаратных. Тип коллагена подбираю индивидуально с учётом потребностей кожи. Хорошо работает с возрастными проявлениями, сухостью, шелушением, обезвоживанием и нарушением эпидермального барьера.</p>
